@@ -1,8 +1,10 @@
 import { useParams } from "react-router-dom";
-import { useAppSelector } from "../app/hooks";
+import { useAppDispatch, useAppSelector } from "../app/hooks";
 import { useEffect, useState } from "react";
 import { assets } from "../assets/assets";
 import RelatedProduct from "../components/RelatedProduct";
+import { addToCart } from "../features/shop/shopSlice";
+import { toast } from "react-toastify";
 
 const Product = () => {
   const { productId } = useParams();
@@ -13,8 +15,24 @@ const Product = () => {
   const [image, setImage] = useState<string | null>(null);
 
   const [size, setSize] = useState("");
+  console.log(size);
 
   const productData = products.find((item) => item._id === productId);
+
+  const dispatch = useAppDispatch();
+
+  const handleAddToCart = () => {
+    if (!size) {
+      toast.error("Please select a size");
+      return;
+    }
+
+    if (!productData?._id) {
+      toast.error("Product not found");
+      return;
+    }
+    dispatch(addToCart({ itemId: productData?._id, size: size }));
+  };
 
   useEffect(() => {
     setImage(productData?.image?.[0] ?? null);
@@ -76,7 +94,10 @@ const Product = () => {
             </div>
           </div>
           {/* btn */}
-          <button className="bg-blue-600 text-white px-8 py-3 text-sm active:bg-green-900 rounded cursor-pointer">
+          <button
+            onClick={handleAddToCart}
+            className="bg-blue-600 text-white px-8 py-3 text-sm active:bg-green-900 rounded cursor-pointer"
+          >
             Add To Cart
           </button>
           <hr className="mt-8 sm:w-4/5 border-gray-300" />
@@ -90,8 +111,12 @@ const Product = () => {
       {/* review section */}
       <div className="mt-20">
         <div className="flex">
-          <b className="border border-gray-300 px-4 py-3 text-sm">Description</b>
-          <p className="border border-gray-300 px-4 py-3 text-sm">Reviews(890)</p>
+          <b className="border border-gray-300 px-4 py-3 text-sm">
+            Description
+          </b>
+          <p className="border border-gray-300 px-4 py-3 text-sm">
+            Reviews(890)
+          </p>
         </div>
         <div className="flex flex-col gap-4 border border-gray-300 px-6 py-6 text-sm text-gray-600">
           <p>
@@ -104,7 +129,10 @@ const Product = () => {
           </p>
         </div>
       </div>
-      <RelatedProduct category={productData.category} subCategory={productData.subCategory}/>
+      <RelatedProduct
+        category={productData.category}
+        subCategory={productData.subCategory}
+      />
     </div>
   ) : (
     <div className="opacity-0">No data</div>
