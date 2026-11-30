@@ -2,12 +2,22 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 import { products } from "../../assets/assets";
 
+
+interface CartItems {
+  [itemId: string]: {
+    [size: string]: number;
+  };
+}
+
+
+
 interface shopState {
     products: typeof products;
     currency: string;
     delivery_fee: number;
     search: string;
     showSearch: boolean;
+    cartItems: CartItems;
 }
 
 const initialState: shopState = {
@@ -17,9 +27,30 @@ const initialState: shopState = {
 
     // Search state
     search: "",
-    showSearch: false
+    showSearch: false,
+
+    cartItems:{}
 
 }
+
+const getCartCount = (cartItems: CartItems): number => {
+  let totalCount = 0;
+
+  for (const itemId in cartItems) {
+    for (const size in cartItems[itemId]) {
+      try {
+        if (cartItems[itemId][size] > 0) {
+          totalCount += cartItems[itemId][size];
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    }
+  }
+
+  return totalCount;
+};
+
 
 const shopSlice = createSlice({
     name: "shop",
@@ -30,11 +61,30 @@ const shopSlice = createSlice({
         },
         setShowSearch: (state, action: PayloadAction<boolean>) => {
             state.showSearch = action.payload;
-        }
+        },
+        addToCart:(state, action:PayloadAction<{itemId:string; size:string}>)=>{
+            const {itemId, size} = action.payload;
+              if(state.cartItems[itemId]){
+                if(state.cartItems[itemId][size]){
+                    state.cartItems[itemId][size] +=1
+                }else{
+                    state.cartItems[itemId][size]=1
+                }
+              }else{
+                state.cartItems[itemId]={}
+                state.cartItems[itemId][size]=1;
+              }
+
+        },
+
     }
 })
 
-  export const {setSearch, setShowSearch} = shopSlice.actions;
+
+
+export const {setSearch, setShowSearch, addToCart} = shopSlice.actions;
+
+export {getCartCount};
 
 export default shopSlice.reducer;
 

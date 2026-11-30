@@ -20,7 +20,7 @@ interface ProductItemProps {
 
 const ProductItem = ({ productData }: ProductItemProps) => {
   const currency = useAppSelector((state) => state.shop.currency);
-  console.log(productData);
+  // console.log(productData);
 
   return (
     <Link

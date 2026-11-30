@@ -13,12 +13,18 @@ import { RiContactsBook3Fill } from "react-icons/ri";
 import MenuItem from "./navbar/MenuItem";
 import Logo from "./navbar/Logo";
 import MobileMenu from "./navbar/MobileMenu";
-import { useAppDispatch} from "../app/hooks";
-import { setShowSearch } from "../features/shop/shopSlice";
+import { useAppDispatch, useAppSelector} from "../app/hooks";
+import { getCartCount, setShowSearch } from "../features/shop/shopSlice";
 
 const Navbar = () => {
   const dispatch = useAppDispatch();
   const [visible, setVisible] = useState(false);
+
+  const cartItems = useAppSelector((state)=>state.shop.cartItems);
+
+  const cartCount = getCartCount(cartItems);
+
+
 
   const navItems = [
     { name: "Home", href: "/" },
@@ -71,7 +77,7 @@ const Navbar = () => {
         <Link to="/cart" className="relative">
           <FaCartPlus className="w-5 h-5 min-w-5 h-min-5" />
           <p className="absolute -right-1.25 -bottom-1.25 w-4 text-center leading-4 border-r-red-500 border-l-yellow-500 border-t-green-500 border-b-blue-500 border bg-black text-white aspect-square rounded-full text-[8px]">
-            10
+            {cartCount}
           </p>
         </Link>
         <IoMdMenu
