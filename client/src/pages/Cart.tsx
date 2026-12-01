@@ -1,7 +1,10 @@
 import { useMemo } from "react";
-import { useAppSelector } from "../app/hooks";
+import { useAppDispatch, useAppSelector } from "../app/hooks";
 import Title from "../components/Title";
 import { assets } from "../assets/assets";
+import { updateQuantity } from "../features/shop/shopSlice";
+import CartTotal from "../components/CartTotal";
+import { useNavigate } from "react-router-dom";
 
 interface CartItem {
   _id: string;
@@ -13,6 +16,10 @@ const Cart = () => {
   const { products, currency, cartItems } = useAppSelector(
     (state) => state.shop,
   );
+
+  const navigate = useNavigate()
+
+  const dispatch = useAppDispatch();
 
   const cartData = useMemo(() => {
     const tempData: CartItem[] = [];
@@ -30,7 +37,21 @@ const Cart = () => {
     return tempData;
   }, [cartItems]);
 
-  console.log(cartData);
+  // console.log(cartData);
+
+  const handleUpdateQuantity = (
+    itemId: string,
+    size: string,
+    quantity: number,
+  ) => {
+    dispatch(
+      updateQuantity({
+        itemId,
+        size,
+        quantity,
+      }),
+    );
+  };
 
   return (
     <div className="pt-14">
@@ -67,11 +88,48 @@ const Cart = () => {
                   </div>
                 </div>
               </div>
-              <input type="number" min={1} defaultValue={item.quantity} className="border-2 border-gray-400 max-w-0 sm:max-w-20 px-1 sm:px-2 py-1" />
-              <img src={assets.bin_icon} alt="del" className="w-4 mr-4 sm:w-5 cursor-pointer" />
+              <div className="flex w-22 font-extrabold border-2 items-center gap-3 border-blue-500 rounded-full px-2 py-1">
+                {/* Decrease quantity */}
+                <button
+                  onClick={() =>
+                    handleUpdateQuantity(item._id, item.size, item.quantity - 1)
+                  }
+                  disabled={item.quantity <= 1}
+                  className="text-lg cursor-pointer font-semibold disabled:opacity-30"
+                >
+                  −
+                </button>
+
+                {/* Current quantity */}
+                <span className="min-w-5 text-center">{item.quantity}</span>
+
+                {/* Increase quantity */}
+                <button
+                  onClick={() =>
+                    handleUpdateQuantity(item._id, item.size, item.quantity + 1)
+                  }
+                  className="text-lg font-semibold"
+                >
+                  +
+                </button>
+              </div>
+              <img
+                onClick={() => handleUpdateQuantity(item._id, item.size, 0)}
+                src={assets.bin_icon}
+                alt="del"
+                className="w-4 mr-4 sm:w-5 cursor-pointer"
+              />
             </div>
           );
         })}
+      </div>
+      <div className="flex justify-end my-20">
+        <div className="w-full sm:w-112.5">
+          <CartTotal/>
+          <div className="w-full text-end">
+            <button onClick={()=>navigate("/place-order")} className="bg-blue-500 text-white text-sm my-8 px-8 py-3 rounded border-2 border-yellow-200 cursor-pointer">Process To Checkout</button>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -51,6 +51,27 @@ const getCartCount = (cartItems: CartItems): number => {
   return totalCount;
 };
 
+const getCartAmount =(cartItems:CartItems, productsList: typeof products):number=>{
+      let totalAmount =0;
+      for(const itemId in cartItems){
+         const itemInfo = productsList.find((product)=>product._id===itemId);
+         if(!itemInfo){
+          continue;
+         }
+         for(const size in cartItems[itemId]){
+             try {
+              if(cartItems[itemId][size]>0){
+                totalAmount += itemInfo.price * cartItems[itemId][size];
+              }
+              
+             } catch (error) {
+               console.log(error)
+             }
+         }
+      }
+      return totalAmount;
+}
+
 
 const shopSlice = createSlice({
     name: "shop",
@@ -76,15 +97,22 @@ const shopSlice = createSlice({
               }
 
         },
+        updateQuantity:(state, action:PayloadAction<{itemId:string, size:string, quantity:number}>)=>{
+          const {itemId, size, quantity} = action.payload;
+
+          if(state.cartItems[itemId]?.[size]!==undefined){
+            state.cartItems[itemId][size]=quantity
+          }
+        }
 
     }
 })
 
 
 
-export const {setSearch, setShowSearch, addToCart} = shopSlice.actions;
+export const {setSearch, setShowSearch, addToCart, updateQuantity} = shopSlice.actions;
 
-export {getCartCount};
+export {getCartCount, getCartAmount};
 
 export default shopSlice.reducer;
 
