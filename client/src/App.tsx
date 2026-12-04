@@ -13,9 +13,6 @@ import Footer from "./components/Footer"
 import SearchBar from "./components/SearchBar"
 import {ToastContainer} from "react-toastify"
 
-// import SearchBar from "./components/SearchBar"
-// import {ToastContainer} from "react-toastify"
-
 const App = () => {
   return (
     <>
