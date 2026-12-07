@@ -19,7 +19,7 @@ const Footer = () => {
             Discover fashion that defines your style. Explore our
             latest collections, premium essentials, and everyday
             wardrobe favorites.
-          </p>
+          </p> 
 
           {/* Social Links */}
           <div className="flex items-center gap-3">

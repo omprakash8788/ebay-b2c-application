@@ -17,12 +17,25 @@ interface BestProps {
 }
 
 const BestSeller = () => {
+
+//   In simple words:
+// - useAppSelector() – Reads data from the Redux store.
+// - state – Represents the complete Redux state.
+// - state.shop – Accesses the shop slice of the Redux state.
+// - state.shop.products – Retrieves the products array.
+ // 1
   const products = useAppSelector((state) => state.shop.products);
 
-  const bestProducts: BestProps[] = products.slice(0, 5);
-  console.log(bestProducts);
+  // 2 
+    // Select only bestseller products
+  const bestProducts: BestProps[] = products
+    .filter((item) => item.bestseller)
+    .slice(0, 5);
+
+
   return (
     <div className="my-10">
+      {/* 3 */}
       <div className="text-center text-3xl py-8">
         <Title text1="Best" text2="Sellers" />
         <p className="w-3/4 m-auto text-xs sm:text-sm md:text-base text-gray-700">
