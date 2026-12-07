@@ -47,13 +47,13 @@ const NewsLetterBox = () => {
             className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm text-gray-900 outline-none placeholder:text-gray-400"
           />
 
-          <button
+          <button 
             type="submit"
             className="rounded-lg bg-gray-950 px-8 py-4 text-sm font-medium text-white transition-all duration-300 hover:bg-gray-700 active:scale-95"
           >
             Subscribe Now
           </button>
-        </form>
+        </form> 
 
         {/* Footer note */}
         <p className="mt-5 text-xs text-gray-500">

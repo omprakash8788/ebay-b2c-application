@@ -57,7 +57,7 @@ export default BestSeller;
 
 
 
-```
+``` 
 
 Mount inside Home.tsx
 
