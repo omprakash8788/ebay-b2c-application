@@ -111,7 +111,7 @@ const PlaceOrder = () => {
               onClick={() => navigate("/orders")}
               className="bg-blue-500 text-white px-16 py-3 text-sm rounded border-2 border-amber-300 hover:bg-blue-700 cursor-pointer"
             >
-              Place Order
+              Place Order 
             </button>
           </div>
         </div>
