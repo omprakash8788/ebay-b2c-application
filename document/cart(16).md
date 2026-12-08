@@ -6,7 +6,7 @@ import { assets } from "../assets/assets";
 interface CartItem {
   _id: string;
   size: string;
-  quantity: number;
+  quantity: number; 
 }
 
 const Cart = () => {
@@ -218,6 +218,14 @@ const Cart = () => {
             </div>
           );
         })}
+      </div>
+         <div className="flex justify-end my-20">
+        <div className="w-full sm:w-112.5">
+          <CartTotal/>
+          <div className="w-full text-end">
+            <button onClick={()=>navigate("/place-order")} className="bg-blue-500 text-white text-sm my-8 px-8 py-3 rounded border-2 border-yellow-200 cursor-pointer">Process To Checkout</button>
+          </div>
+        </div>
       </div>
     </div>
   );
