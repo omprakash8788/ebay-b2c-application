@@ -64,7 +64,10 @@ const Navbar = () => {
       <div className="flex items-center gap-6">
         <ImSearch onClick={()=>dispatch(setShowSearch(true))} className="w-5 h-5 cursor-pointer" />
         <div className="group relative">
-          <FaRegUserCircle className="w-5 h-5 cursor-pointer border-r-red-500 border-l-yellow-500 border-t-green-500 border-b-blue-500 border rounded-full" />
+          <Link to="/login">
+                <FaRegUserCircle className="w-5 h-5 cursor-pointer border-r-red-500 border-l-yellow-500 border-t-green-500 border-b-blue-500 border rounded-full" />
+          </Link>
+     
           <div className="group-hover:block hidden absolute dropdown-menu right-0 pt-4">
             <div className="flex flex-col gap-2 w-36 py-3 px-5 bg-blue-100/30 text-black rounded">
               <p className="cursor-pointer hover:text-blue-400">My Profile</p>

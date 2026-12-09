@@ -1,11 +1,9 @@
-// timeout_vs_immediate.js
-const fs = require('node:fs');
-
-fs.readFile(__filename, () => {
+var x = 0; 
+for (let i = 0; i < 5; i++) {
   setTimeout(() => {
-    console.log('timeout');
-  }, 0);
-  setImmediate(() => {
-    console.log('immediate');
-  });
-});
+      x++
+      console.log(x); 
+  }, 1000);
+}
+
+// 
