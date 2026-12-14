@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FaApple } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
 
 const Login = () => {
   const [currentState, setCurrentState] = useState("Login"); // Sign Up Login
@@ -40,7 +41,12 @@ const Login = () => {
         required
       />
       <div className="w-full flex justify-between text-sm -mt-2">
-        <p className="text-blue-800 font-semibold">Forgot Password?</p>
+        {currentState === "Login" ? (
+          <p className="text-blue-800 font-semibold">Forgot Password?</p>
+        ) : (
+          ""
+        )}
+
         {currentState === "Login" ? (
           <p
             className="cursor-pointer font-semibold"
@@ -50,28 +56,56 @@ const Login = () => {
           </p>
         ) : (
           <p
-            className="cursor-pointer"
+            className="cursor-pointer text-blue-800 font-semibold mt-1"
             onClick={() => setCurrentState("Login")}
           >
-            Login here
+            Already have an account?
           </p>
         )}
       </div>
       <div className="w-full">
         {currentState === "Login" ? (
           <div className="flex flex-col items-center justify-center gap-3">
-               <button className="bg-blue-700 w-full text-white px-3 py-3 rounded-full">Sign In</button>
-              <div className="w-full items-center gap-5 flex">
-                               <hr className="border border-gray-200 w-1/2" /> or
+            <button className="bg-blue-700 w-full text-white px-3 py-3 rounded-full">
+              Sign In
+            </button>
+            <div className="w-full items-center gap-5 flex">
+              <hr className="border border-gray-200 w-1/2" /> or
+              <hr className="border border-gray-200 w-1/2" />
+            </div>
 
-                                  <hr className="border border-gray-200 w-1/2" />
-              </div>
+            <button className="border w-full flex items-center justify-center gap-2 px-4 py-3 rounded-full">
+              {" "}
+              <FaApple size={20} /> Sign in with Apple
+            </button>
 
-               <button className="border w-full flex items-center justify-center gap-2 px-4 py-3 rounded-full"> <FaApple size={20} /> Sign in with Apple</button>
+            <button className="border w-full flex items-center justify-center gap-2 px-4 py-3 rounded-full">
+              {" "}
+              <FcGoogle size={20} />
+              Sign in with Google
+            </button>
           </div>
-       
         ) : (
-          <button>Sign Up</button>
+          <div className="flex flex-col items-center justify-center gap-3">
+            <button className="bg-blue-700 w-full text-white px-3 py-3 rounded-full">
+              Sign Up
+            </button>
+            <div className="w-full items-center gap-5 flex">
+              <hr className="border border-gray-200 w-1/2" /> or
+              <hr className="border border-gray-200 w-1/2" />
+            </div>
+
+            <button className="border w-full flex items-center justify-center gap-2 px-4 py-3 rounded-full">
+              {" "}
+              <FaApple size={20} /> Sign in with Apple
+            </button>
+
+            <button className="border w-full flex items-center justify-center gap-2 px-4 py-3 rounded-full">
+              {" "}
+              <FcGoogle size={20} />
+              Sign in with Google
+            </button>
+          </div>
         )}
       </div>
     </form>

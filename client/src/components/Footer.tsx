@@ -23,9 +23,8 @@ const Footer = () => {
           {/* Social Links */}
           <div className="flex items-center gap-3">
             <NavLink
-              to="https://www.instagram.com/"
+              to=""
               target="_blank"
-              rel="noreferrer"
               aria-label="Instagram"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-sm font-semibold text-gray-700 transition-all hover:border-black hover:bg-black hover:text-white"
             >
@@ -33,9 +32,8 @@ const Footer = () => {
             </NavLink>
 
             <NavLink
-              to="https://www.facebook.com/"
+              to=""
               target="_blank"
-              rel="noreferrer"
               aria-label="Facebook"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-sm font-semibold text-gray-700 transition-all hover:border-black hover:bg-black hover:text-white"
             >
@@ -43,9 +41,8 @@ const Footer = () => {
             </NavLink>
 
             <NavLink
-              to="https://www.pinterest.com/"
+              to=""
               target="_blank"
-              rel="noreferrer"
               aria-label="Pinterest"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-sm font-semibold text-gray-700 transition-all hover:border-black hover:bg-black hover:text-white"
             >
@@ -150,6 +147,7 @@ const Footer = () => {
             </li>
           </ul>
         </div>
+
       </div>
 
       {/* Bottom Footer */}
@@ -168,9 +166,7 @@ const Footer = () => {
 
         </div>
       </div>
-
     </footer>
   );
 };
-
 export default Footer;
