@@ -1,0 +1,88 @@
+
+
+# services:
+#   postgres:
+#     image: postgres:18
+#     container_name: ecommerce-postgres
+#     restart: unless-stopped
+
+#     environment:
+#       POSTGRES_DB: ecommerce
+#       POSTGRES_USER: postgres
+#       POSTGRES_PASSWORD: Ohm12345@
+
+#     ports:
+#       - "5432:5432"
+
+#     volumes:
+#       - postgres_data:/var/lib/postgresql
+
+#     healthcheck:
+#       test: ["CMD-SHELL", "pg_isready -U postgres -d ecommerce"]
+#       interval: 5s
+#       timeout: 5s
+#       retries: 10
+
+#   seaweedfs:
+#     image: chrislusf/seaweedfs:latest
+#     container_name: ecommerce-seaweedfs
+#     restart: unless-stopped
+
+#     environment:
+#       AWS_ACCESS_KEY_ID: admin
+#       AWS_SECRET_ACCESS_KEY: local_dev_secret
+#       S3_BUCKET: ecommerce-products
+
+#   ports:
+#       - "8333:8333"   
+
+#   volumes:
+#       - seaweedfs_data:/data 
+
+# volumes:
+#   postgres_data:
+#   seaweedfs_data:
+
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: ecommerce-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ecommerce
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Ohm12345@
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ecommerce"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    container_name: ecommerce-seaweedfs
+    restart: unless-stopped
+
+    environment:
+      AWS_ACCESS_KEY_ID: admin
+      AWS_SECRET_ACCESS_KEY: local_dev_secret
+      S3_BUCKET: ecommerce-products
+
+    ports:
+      - "8333:8333"
+
+    volumes:
+      - seaweedfs_data:/data
+
+volumes:
+  postgres_data:
+  seaweedfs_data:
