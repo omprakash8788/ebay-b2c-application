@@ -1,6 +1,11 @@
 import express from "express";
 import cors from "cors";
 
+import productRouter from "./routes/product.routes.js";
+
+// Import the model registry so Sequelize associations are initialized.
+import "./models/index.js";
+
 const app = express();
 
 // Global middleware 
@@ -18,5 +23,9 @@ app.get("/health", (_req, res) => {
     })
 })
 
+app.use("/api/products", productRouter);
+
 export default app;
+
+
 
