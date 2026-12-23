@@ -1,39 +1,62 @@
 
 import type { Request, Response } from "express";
 
-// import { sequelize } from "../config/database.js";
+import sequelize from "../config/database.js";
 
 import Product from "../models/Product.js";
 import ProductImage from "../models/ProductImage.js";
 import ProductSize from "../models/ProductSize.js";
-import sequelize from "../config/database.js";
 
-// Keep the accepted request shape explicit.
-interface CreateProductBody {
-  name: string;
-  description: string;
-  price: number;
-  category: string;
-  subCategory: string;
-  sizes: string[];
-  bestSeller?: boolean;
-  imageUrls?: string[];
-}
+import {
+  uploadProductImage,
+  getProductImageUrl,
+  deleteProductImage,
+} from "../services/image-storage.service.js";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-const isNonEmptyString = (value: unknown): value is string => {
-  return typeof value === "string" && value.trim().length > 0;
+const parseStringArray = (value: unknown): string[] | null => {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  try {
+    const parsed: unknown = JSON.parse(value);
+
+    if (
+      !Array.isArray(parsed) ||
+      !parsed.every(
+        (item) => typeof item === "string" && item.trim().length > 0
+      )
+    ) {
+      return null;
+    }
+
+    return parsed;
+  } catch {
+    return null;
+  }
 };
 
-const isStringArray = (value: unknown): value is string[] => {
-  return (
-    Array.isArray(value) &&
-    value.every(
-      (item) => typeof item === "string" && item.trim().length > 0
-    )
+const serializeProduct = async (product: Product) => {
+  const plain = product.get({ plain: true }) as any;
+
+  plain.images = await Promise.all(
+    (plain.images ?? []).map(async (image: any) => {
+      const imageUrl = await getProductImageUrl(image.objectKey);
+
+      // Do not expose the storage key as a public API field.
+      const { objectKey, ...publicImage } = image;
+
+      return {
+        ...publicImage,
+        imageUrl,
+      };
+    })
   );
+
+  return plain;
 };
 
 // POST /api/products
@@ -41,97 +64,114 @@ export const createProduct = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  try {
-    const body = req.body as CreateProductBody;
+  const uploadedKeys: string[] = [];
 
+  try {
     const {
       name,
       description,
       price,
       category,
       subCategory,
-      sizes,
-      bestSeller = false,
-      imageUrls = [],
-    } = body;
+      sizes: rawSizes,
+      bestSeller: rawBestSeller = "false",
+    } = req.body;
 
-    // Validate required text fields.
+    const files = (req.files ?? []) as Express.Multer.File[];
+
     if (
-      !isNonEmptyString(name) ||
-      !isNonEmptyString(description) ||
-      !isNonEmptyString(category) ||
-      !isNonEmptyString(subCategory)
+      typeof name !== "string" ||
+      !name.trim() ||
+      typeof description !== "string" ||
+      !description.trim() ||
+      typeof category !== "string" ||
+      !category.trim() ||
+      typeof subCategory !== "string" ||
+      !subCategory.trim()
     ) {
       res.status(400).json({
         success: false,
-        message:
-          "name, description, category and subCategory are required.",
+        message: "Required product fields are missing.",
       });
       return;
     }
 
-    // Validate price.
+    const numericPrice = Number(price);
+
+    if (!Number.isFinite(numericPrice) || numericPrice <= 0) {
+      res.status(400).json({
+        success: false,
+        message: "Price must be greater than zero.",
+      });
+      return;
+    }
+
+    const sizes = parseStringArray(rawSizes);
+
+    if (!sizes || sizes.length === 0) {
+      res.status(400).json({
+        success: false,
+        message: "sizes must be a non-empty JSON string array.",
+      });
+      return;
+    }
+
+    if (files.length === 0 || files.length > 4) {
+      res.status(400).json({
+        success: false,
+        message: "Upload between 1 and 4 product images.",
+      });
+      return;
+    }
+
     if (
-      typeof price !== "number" ||
-      !Number.isFinite(price) ||
-      price <= 0
+      rawBestSeller !== "true" &&
+      rawBestSeller !== "false"
     ) {
       res.status(400).json({
         success: false,
-        message: "price must be a number greater than zero.",
+        message: "bestSeller must be true or false.",
       });
       return;
     }
 
-    // Validate sizes and image URLs.
-    if (!isStringArray(sizes)) {
-      res.status(400).json({
-        success: false,
-        message: "sizes must be an array of non-empty strings.",
-      });
-      return;
-    }
+    // Upload images to SeaweedFS first.
+    const objectKeys = await Promise.all(
+      files.map(async (file) => {
+        const objectKey = await uploadProductImage({
+          buffer: file.buffer,
+          mimeType: file.mimetype,
+          originalName: file.originalname,
+        });
 
-    if (!isStringArray(imageUrls)) {
-      res.status(400).json({
-        success: false,
-        message: "imageUrls must be an array of non-empty strings.",
-      });
-      return;
-    }
+        uploadedKeys.push(objectKey);
 
-    if (typeof bestSeller !== "boolean") {
-      res.status(400).json({
-        success: false,
-        message: "bestSeller must be a boolean.",
-      });
-      return;
-    }
+        return objectKey;
+      })
+    );
 
-    // Create the product and its related records atomically.
+    // Save product and image/size records atomically.
     const product = await sequelize.transaction(async (transaction) => {
       const createdProduct = await Product.create(
         {
           name: name.trim(),
           description: description.trim(),
-          price,
+          price: numericPrice,
           category: category.trim(),
           subCategory: subCategory.trim(),
-          bestSeller,
+          bestSeller: rawBestSeller === "true",
         },
         { transaction }
       );
 
-      if (imageUrls.length > 0) {
-        await ProductImage.bulkCreate(
-          imageUrls.map((imageUrl, index) => ({
-            productId: createdProduct.id,
-            imageUrl: imageUrl.trim(),
-            position: index,
-          })),
-          { transaction }
-        );
-      }
+      await ProductImage.bulkCreate(
+        objectKeys.map((objectKey, index) => ({
+          productId: createdProduct.id,
+          objectKey,
+          position: index,
+        })),
+        { transaction }
+      );
 
       await ProductSize.bulkCreate(
         sizes.map((size) => ({
@@ -141,7 +181,6 @@ export const createProduct = async (
         { transaction }
       );
 
-      // Return the created product with its related records.
       const result = await Product.findByPk(createdProduct.id, {
         include: [
           { model: ProductImage, as: "images" },
@@ -157,13 +196,20 @@ export const createProduct = async (
       return result;
     });
 
+    const responseProduct = await serializeProduct(product);
+
     res.status(201).json({
       success: true,
       message: "Product created successfully.",
-      data: product,
+      data: responseProduct,
     });
   } catch (error) {
     console.error("Create product error:", error);
+
+    // If the database transaction fails, clean up uploaded objects.
+    await Promise.allSettled(
+      uploadedKeys.map((key) => deleteProductImage(key))
+    );
 
     res.status(500).json({
       success: false,
@@ -186,10 +232,14 @@ export const getProducts = async (
       order: [["createdAt", "DESC"]],
     });
 
+    const data = await Promise.all(
+      products.map(serializeProduct)
+    );
+
     res.status(200).json({
       success: true,
-      count: products.length,
-      data: products,
+      count: data.length,
+      data,
     });
   } catch (error) {
     console.error("Get products error:", error);
@@ -234,7 +284,7 @@ export const getProductById = async (
 
     res.status(200).json({
       success: true,
-      data: product,
+      data: await serializeProduct(product),
     });
   } catch (error) {
     console.error("Get product error:", error);
@@ -262,7 +312,9 @@ export const deleteProduct = async (
       return;
     }
 
-    const product = await Product.findByPk(productId);
+    const product = await Product.findByPk(productId, {
+      include: [{ model: ProductImage, as: "images" }],
+    });
 
     if (!product) {
       res.status(404).json({
@@ -272,7 +324,28 @@ export const deleteProduct = async (
       return;
     }
 
+    const plain = product.get({ plain: true }) as any;
+
+    const objectKeys: string[] = (plain.images ?? []).map(
+      (image: any) => image.objectKey
+    );
+
     await product.destroy();
+
+    // Database deletion has succeeded. Attempt object cleanup.
+    const cleanupResults = await Promise.allSettled(
+      objectKeys.map((key) => deleteProductImage(key))
+    );
+
+    const failedCleanup = cleanupResults.filter(
+      (result) => result.status === "rejected"
+    );
+
+    if (failedCleanup.length > 0) {
+      console.error(
+        `${failedCleanup.length} SeaweedFS object(s) could not be deleted.`
+      );
+    }
 
     res.status(200).json({
       success: true,

@@ -1,0 +1,19 @@
+{
+  "identities": [
+    {
+      "name": "catalog-service",
+      "credentials": [
+        {
+          "accessKey": "catalog_local_access",
+          "secretKey": "catalog_local_secret_2026_change_this"
+        }
+      ],
+      "actions": [
+        "Read:ecommerce-products",
+        "Write:ecommerce-products",
+        "List:ecommerce-products",
+        "Tagging:ecommerce-products"
+      ]
+    }
+  ]
+}
