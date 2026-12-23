@@ -14,7 +14,7 @@ class ProductImage extends Model<
 > {
   declare id: CreationOptional<string>;
   declare productId: string;
-  declare imageUrl: string;
+  declare objectKey: string;
   declare position: CreationOptional<number>;
 
   declare createdAt: CreationOptional<Date>;
@@ -35,11 +35,16 @@ ProductImage.init(
       field: "product_id",
     },
 
-    imageUrl: {
-      type: DataTypes.TEXT,
-      allowNull: false,
-      field: "image_url",
-    },
+    // imageUrl: {
+    //   type: DataTypes.TEXT,
+    //   allowNull: false,
+    //   field: "image_url",
+    // },
+    objectKey: {
+  type: DataTypes.STRING,
+  allowNull: false,
+  field: "object_key",
+},
 
     position: {
       type: DataTypes.INTEGER,

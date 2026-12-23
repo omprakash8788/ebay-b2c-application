@@ -8,9 +8,17 @@ import {
   deleteProduct,
 } from "../controllers/product.controller.js";
 
+import upload from "../middleware/upload.middleware.js";
+
+
 const productRouter = Router();
 
-productRouter.post("/", createProduct);
+
+productRouter.post(
+  "/",
+  upload.array("images", 4),
+  createProduct
+);
 
 productRouter.get("/", getProducts);
 
