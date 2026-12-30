@@ -8,7 +8,7 @@ interface CartItems {
     [size: string]: number;
   };
 }
-
+ 
 
 
 interface shopState {

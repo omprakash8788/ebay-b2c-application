@@ -9,9 +9,9 @@ const Collection = () => {
   const [showFilter, setShowFilter] = useState<boolean>(false);
 
 const search = useAppSelector((state) => state.shop.search);
-  const showSearch = useAppSelector((state) => state.shop.showSearch);
+const showSearch = useAppSelector((state) => state.shop.showSearch);
 
- 
+  
 
 
   const [category, setCategory] = useState<string[]>([]);
@@ -118,7 +118,7 @@ const search = useAppSelector((state) => state.shop.search);
               Kids
             </p>
           </div>
-        </div>
+        </div> 
         {/*  */}
         <div
           className={`border border-gray-300 pl-5 py-3 mt-6 ${showFilter ? "" : "hidden"} sm:block`}
@@ -155,6 +155,7 @@ const search = useAppSelector((state) => state.shop.search);
           </div>
         </div>
       </div>
+
       <div className="flex-1">
         <div className="flex justify-between text-base sm:text-2xl mb-4">
           <Title text1="ALL" text2="COLLECTIONS" />

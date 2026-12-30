@@ -9,7 +9,6 @@ const Collection = () => {
   // console.log(products)
   const [showFilter, setShowFilter] = useState<boolean>(false);
 
-  // const [filterProducts, setFilterProducts] = useState(products);
 
   const [category, setCategory] = useState<string[]>([]);
   const [subCategory, setSubCategory] = useState<string[]>([]);
@@ -32,52 +31,6 @@ const Collection = () => {
     }
   };
 
-  // const applyFilter = () => {
-  //   let productCopy = products.slice();
-  //   if (category.length > 0) {
-  //     productCopy = productCopy.filter((item) =>
-  //       category.includes(item.category),
-  //     );
-  //   }
-
-  //   if (subCategory.length > 0) {
-  //     productCopy = productCopy.filter((item) =>
-  //       subCategory.includes(item.subCategory),
-  //     );
-  //   }
-
-  //   setFilterProducts(productCopy);
-  // };
-
-  // const sortProduct = () => {
-  //   const filterProductCopy = filterProducts.slice();
-  //   switch (sortType) {
-  //     case "low-high":
-  //       setFilterProducts(filterProductCopy.sort((a, b) => a.price - b.price));
-  //       break;
-
-  //     case "high-low":
-  //       setFilterProducts(filterProductCopy.sort((a, b) => b.price - a.price));
-  //       break;
-
-  //     default:
-  //       applyFilter();
-  //       break;
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   setFilterProducts(products);
-  // }, []);
-
-  // useEffect(() => {
-  //   applyFilter();
-  // }, [category, subCategory]);
-
-  // useEffect(() => {
-  //   sortProduct();
-  // }, [sortType]);
-  
    const filterProducts = useMemo(() => {
     let productCopy = [...products];
 
@@ -191,7 +144,7 @@ const Collection = () => {
               />
               Winterwear
             </p>
-          </div>
+          </div> 
         </div>
       </div>
       <div className="flex-1">
