@@ -22,7 +22,7 @@ const RelatedProduct = ({
         item.category === category &&
         item.subCategory === subCategory
     )
-    .slice(0, 5);
+    .slice(0, 5); 
 
   return (
     <div className="my-24">

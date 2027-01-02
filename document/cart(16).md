@@ -214,7 +214,7 @@ const Cart = () => {
                 src={assets.bin_icon}
                 alt="del"
                 className="w-4 mr-4 sm:w-5 cursor-pointer"
-              />
+              /> 
             </div>
           );
         })}

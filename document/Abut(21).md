@@ -107,7 +107,7 @@ that every
             piece you purchase becomes a cherished addition to your 
 wardrobe. 
           </p> 
-        </div> 
+        </div>   
       </div> 
       {/* news component mount here */} 
       <NewsLetterBox/> 

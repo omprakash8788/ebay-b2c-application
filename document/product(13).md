@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import { useAppSelector } from "../app/hooks";
 import { useEffect, useState } from "react";
 
-const Product = () => {
+const Product = () => { 
   const { productId } = useParams();
   const products = useAppSelector((state) => state.shop.products);
 
