@@ -35,7 +35,7 @@ const Order = () => {
                  </div>
                  <button className="border px-4 py-2 sm-sm font-medium rounded-sm border-blue-600 cursor-pointer">Track Order</button>
                </div>
-            </div>
+            </div> 
           ))
         }
       </div>

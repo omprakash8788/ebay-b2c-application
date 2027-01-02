@@ -1,6 +1,6 @@
 ### Login 
 
-### Navbar.tsx (1)
+### Navbar.tsx (1) 
 ```
   <div className="flex items-center gap-6">
         <ImSearch onClick={()=>dispatch(setShowSearch(true))} className="w-5 h-5 cursor-pointer" />

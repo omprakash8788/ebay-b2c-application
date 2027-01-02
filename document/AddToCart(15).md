@@ -43,7 +43,7 @@ addToCart:(state, action:PayloadAction<{itemId:string; size:string}>)=>{
             className="bg-blue-600 text-white px-8 py-3 text-sm active:bg-green-900 rounded cursor-pointer"
           >
             Add To Cart
-          </button>
+          </button> 
 
 ### After that write logic for getCartCount inside shopSlice.ts
 
@@ -81,7 +81,7 @@ const Navbar = () => {
   const [visible, setVisible] = useState(false);
 
   const cartItems = useAppSelector((state)=>state.shop.cartItems);
-
+ 
   const cartCount = getCartCount(cartItems);
 
  <p className="absolute -right-1.25 -bottom-1.25 w-4 text-center leading-4 border-r-red-500 border-l-yellow-500 border-t-green-500 border-b-blue-500 border bg-black text-white aspect-square rounded-full text-[8px]">

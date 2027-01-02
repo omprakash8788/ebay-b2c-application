@@ -71,7 +71,7 @@ const getCartAmount =(cartItems:CartItems, productsList: typeof products):number
       }
       return totalAmount;
 }
-
+ 
 
 const shopSlice = createSlice({
     name: "shop",
